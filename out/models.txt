@@ -1,0 +1,8 @@
+                            val PR-AUC  test PR-AUC  test recall %  alerts/100  precision %  mean score / true rate  val sd
+setup                                                                                                                      
+XGBoost                          0.608        0.657         85.411       4.775       40.104                   1.017   0.038
+LightGBM                         0.607        0.653         85.181       4.862       39.265                   0.989   0.033
+Random forest                    0.585        0.650         84.874       4.837       39.382                   1.074   0.052
+Logistic regression              0.635        0.664         85.568       5.134       37.379                   1.013   0.036
+Rule: max sensor shift           0.466        0.546         74.074       4.713       35.419                  47.429   0.032
+Rule: cycles since install       0.030        0.031          5.431       4.386        2.754               46186.258   0.008

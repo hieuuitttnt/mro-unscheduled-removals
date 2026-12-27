@@ -1,0 +1,55 @@
+split rows / positive %: {'train': (149985, np.float64(1.76)), 'val': (18309, np.float64(1.79)), 'test': (28910, np.float64(2.24))}
+
+removals by type: {'unscheduled': 4053, 'scheduled': 87}
+
+positive rate % by category
+  component_type: {'air_cycle_machine': 1.74, 'apu_fuel_control': 1.9, 'bleed_air_valve': 2.15, 'fuel_boost_pump': 1.7, 'hydraulic_pump': 1.84, 'inertial_reference_unit': 1.17, 'integrated_drive_generator': 1.69, 'starter_control_valve': 1.72}
+  vendor: {'VENDOR_A': 1.56, 'VENDOR_B': 1.58, 'VENDOR_C': 2.39}
+  operator_region: {'desert': 2.11, 'temperate': 1.63, 'tropical_coastal': 1.87}
+  aircraft_type: {'NB-1': 1.76, 'NB-2': 1.71, 'TP-1': 1.8, 'WB-1': 1.91}
+  last_shop_finding: {'confirmed_failure': 1.43, 'no_fault_found': 1.21, 'none': 1.95, 'overhaul': 1.13}
+  prior_unscheduled_removals: {0: 1.95, 1: 1.41, 2: 1.39, 3: 0.0}
+  cycles_since_install: {'(-1.0, 50.0]': 0.25, '(50.0, 200.0]': 0.68, '(200.0, 500.0]': 1.29, '(500.0, 1000.0]': 1.87, '(1000.0, 2000.0]': 2.35, '(2000.0, 1000000.0]': 2.3}
+  fault_30fc: {0.0: 0.5, 1.0: 4.97, 2.0: 29.9, 3.0: 58.57, 4.0: 74.07}
+
+median sensor shift (robust SD) in positive rows, by component
+                            vib_shift  temp_shift  pres_shift  curr_shift
+component_type                                                           
+air_cycle_machine                 3.1         2.6        -1.6         NaN
+apu_fuel_control                  NaN         2.8        -2.2         NaN
+bleed_air_valve                   NaN         2.9        -2.9         NaN
+fuel_boost_pump                   2.1         NaN        -3.3         2.5
+hydraulic_pump                    3.2         1.9        -2.6         NaN
+inertial_reference_unit           NaN         2.1         NaN         2.4
+integrated_drive_generator        2.1         2.4         NaN         1.5
+starter_control_valve             NaN         NaN        -3.1         2.2
+
+strongest single features (ROC-AUC, rows where present)
+sum_abs_shift      0.920
+max_abs_shift      0.917
+vib_shift          0.913
+vib_level          0.912
+pres_shift         0.909
+pres_level         0.909
+temp_level         0.905
+temp_shift         0.905
+curr_shift         0.893
+curr_level         0.888
+fault_100fc        0.870
+severity_100fc     0.867
+n_sensors_off      0.864
+pres_sister_gap    0.859
+shift_x_fault      0.859
+
+positive rows with no signal (max shift < 2 SD and no fault in 30 FC): 11.5%
+
+Spearman correlation
+                       max_abs_shift  fault_30fc  pirep_30fc  cycles_since_install  cycles_since_new  hours_since_install
+max_abs_shift                  1.00        0.13        0.08                  0.04              0.02                 0.04
+fault_30fc                     0.13        1.00        0.11                  0.04              0.02                 0.04
+pirep_30fc                     0.08        0.11        1.00                  0.02              0.00                 0.02
+cycles_since_install           0.04        0.04        0.02                  1.00              0.34                 0.91
+cycles_since_new               0.02        0.02        0.00                  0.34              1.00                 0.33
+hours_since_install            0.04        0.04        0.02                  0.91              0.33                 1.00
+
+lead-up mean max_abs_shift: {0.0: 3.799999952316284, 10.0: 3.3299999237060547, 20.0: 2.880000114440918, 30.0: 2.5, 50.0: 1.9800000190734863, 80.0: 1.440000057220459, 120.0: 1.1699999570846558, 200.0: 1.0399999618530273, 290.0: 1.0199999809265137}

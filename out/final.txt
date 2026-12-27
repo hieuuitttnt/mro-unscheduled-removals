@@ -1,0 +1,58 @@
+               recall  rmin  rmax  alerts  amax  precision  removals  splits ok
+setup                                                                          
+LogReg|0.035     83.4  81.8  85.4     4.0   4.3       46.3      89.8          6
+LogReg|0.04      84.8  83.5  86.4     4.5   4.8       41.3      90.6          6
+LogReg|0.045     85.5  84.2  87.1     5.0   5.3       37.7      90.6          3
+LogReg|cap       81.8  79.0  83.3     4.2   4.4       42.5      89.5          5
+XGBoost|0.035    83.0  81.6  85.1     3.9   4.2       47.0      90.1          6
+XGBoost|0.04     84.7  82.9  86.4     4.4   4.7       42.6      90.5          6
+XGBoost|0.045    85.5  83.7  87.4     4.8   5.1       39.1      90.6          5
+XGBoost|cap      81.4  79.0  83.0     4.2   4.3       43.1      89.7          5
+
+LogReg + cap by component
+                             recall  alerts  pos rows
+component_type                                      
+air_cycle_machine             74.8     3.0       465
+apu_fuel_control              87.2     5.0       304
+bleed_air_valve               81.0     4.6       664
+fuel_boost_pump               86.5     4.8       483
+hydraulic_pump                78.0     4.3       574
+inertial_reference_unit       89.9     3.4       178
+integrated_drive_generator    85.9     4.9       566
+starter_control_valve         78.4     3.7       523
+
+by cycles since install
+                        mean  size
+cycles_since_install             
+(-1.0, 49.0]          0.300    40
+(49.0, 199.0]         0.875   160
+(199.0, 1000000.0]    0.821  3557
+
+calibration LogReg
+                predicted  actual       n
+LogReg                                  
+(0.0, 0.005]       0.003   0.002  118510
+(0.005, 0.02]      0.009   0.005   40939
+(0.02, 0.05]       0.030   0.029    4208
+(0.05, 0.1]        0.071   0.144    1372
+(0.1, 0.3]         0.180   0.299    1850
+(0.3, 0.6]         0.441   0.471    1402
+(0.6, 1.0]         0.837   0.773    2237
+
+top coefficients (per 1 SD)
+                  mean   min   max
+feature                          
+pres_noise       0.24  0.18  0.31
+temp_level       0.24  0.17  0.29
+pres_level      -0.24 -0.32 -0.15
+severity_100fc   0.22  0.17  0.29
+curr_level       0.19  0.16  0.20
+temp_noise       0.18  0.12  0.22
+fault_code_risk  0.17  0.15  0.19
+vib_level        0.16  0.11  0.19
+pres_trend50    -0.15 -0.21 -0.10
+temp_trend50     0.14  0.05  0.20
+fault_100fc      0.14  0.09  0.20
+pirep_30fc       0.13  0.10  0.16
+curr_noise       0.13  0.10  0.15
+vib_trend50      0.10  0.02  0.22

@@ -1,0 +1,26 @@
+outcome                                 correct alert        false alert   missed removal correct no alert
+rows in group                                     540                672              107            27591
+component                  integrated_drive_generator  air_cycle_machine  bleed_air_valve  fuel_boost_pump
+install_id                                 INST003749         INST005039       INST004812       INST003105
+date                                       2025-10-25         2025-09-28       2025-08-23       2025-11-07
+score                                        0.741548           0.150097         0.004652         0.002633
+threshold                                    0.039267           0.039267         0.039267         0.039267
+FC to unscheduled removal                         2.0               97.0             18.0              NaN
+current                                      0.096835          -0.016945        -0.016945        -0.245838
+faults                                       3.282144           1.332591           0.2408        -0.364532
+pressure                                    -0.038758           0.385105          0.11743         0.233147
+temperature                                  1.865784            0.97753         0.012167         -0.03102
+vibration                                    1.550468           1.290323        -0.016704         0.173866
+vib_shift                                    3.010532           3.043051              NaN          0.38994
+temp_shift                                   3.006756           1.467039        -0.148559              NaN
+pres_shift                                        NaN          -2.108777        -0.543653        -0.680431
+curr_shift                                   0.221535                NaN              NaN        -1.453334
+fault_30fc                                        4.0                1.0              0.0              0.0
+fault_100fc                                       8.0                1.0              1.0              0.0
+severity_100fc                                    2.0                2.0              1.0              0.0
+
+missed rows with no fault in 100 FC: 60.7%
+false alerts, six splits: 4542
+  unit had an unscheduled removal within 60 FC: 43.1%   (all rows with label 0: 2.1%)
+  unit had an unscheduled removal within 100 FC: 65.7%   (all rows with label 0: 4.9%)
+alerts per 100 by split: [4.19, 4.76, 4.83, 4.4, 4.34, 4.69]

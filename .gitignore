@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+.~lock.*
+# Vietnamese working copy
+BAO_CAO.docx
+make_report_vi.py
+SUBMISSION.md

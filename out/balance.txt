@@ -1,0 +1,7 @@
+                               val PR-AUC  test PR-AUC  test recall %  alerts/100  precision %  mean score / true rate  val sd
+setup                                                                                                                         
+none (natural 2%)                   0.608        0.657         85.411       4.775       40.104                   1.017   0.038
+class weight                        0.603        0.649         85.081       4.761       40.117                   4.876   0.037
+undersample 10:1                    0.599        0.650         85.464       4.873       39.286                   2.229   0.037
+oversample 10:1                     0.610        0.655         85.633       4.780       40.175                   2.041   0.047
+SMOTE 10:1 (needs imputation)       0.593        0.650         84.890       4.896       38.892                   1.348   0.044

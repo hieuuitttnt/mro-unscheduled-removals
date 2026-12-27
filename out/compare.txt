@@ -1,0 +1,35 @@
+6 splits, mean
+setup                   XGB depth 5, all  XGB depth 3, all  XGB depth 3, lean  LightGBM, all  LogReg, all  LogReg, lean  Average XGB d3 + LogReg
+val PR-AUC                         0.611             0.615              0.619          0.607        0.632         0.634                    0.630
+test PR-AUC                        0.660             0.663              0.665          0.659        0.671         0.670                    0.677
+test recall %                     85.340            85.505             85.394         85.068       85.523        85.528                   85.795
+alerts/100                         4.847             4.828              4.866          4.939        5.065         5.013                    4.938
+precision %                       38.847            39.059             38.717         38.065       37.229        37.658                   38.314
+mean score / true rate             1.022             1.009              0.992          0.993        0.998         0.988                    1.003
+removals caught %                 90.641            90.636             90.648         90.327       90.718        90.567                   90.875
+50% loss recall %                 83.143            83.442             83.875         83.418       84.426        82.239                   84.436
+50% loss alerts                    5.082             5.013              5.302          5.230        5.756         4.615                    5.359
+
+val PR-AUC: difference from 'XGB depth 3, all' per split
+seed                         0      1      2      3      4      5   mean
+setup                                                                   
+Average XGB d3 + LogReg  0.023  0.023  0.017  0.007  0.008  0.012  0.015
+LightGBM, all            0.004 -0.006 -0.008 -0.012 -0.022 -0.005 -0.008
+LogReg, all              0.026  0.028  0.019  0.006  0.004  0.015  0.017
+LogReg, lean             0.020  0.037  0.018  0.012 -0.003  0.031  0.019
+XGB depth 3, all         0.000  0.000  0.000  0.000  0.000  0.000  0.000
+XGB depth 3, lean        0.018  0.012 -0.004 -0.003 -0.005  0.007  0.004
+XGB depth 5, all        -0.000 -0.004 -0.003 -0.006 -0.004 -0.005 -0.004
+
+test PR-AUC: difference from 'XGB depth 3, all' per split
+seed                         0      1      2      3      4      5   mean
+setup                                                                   
+Average XGB d3 + LogReg  0.007  0.007  0.021  0.018  0.014  0.015  0.013
+LightGBM, all           -0.003 -0.009 -0.010  0.003 -0.007  0.003 -0.004
+LogReg, all             -0.005  0.000  0.017  0.015  0.009  0.009  0.007
+LogReg, lean            -0.006 -0.000  0.021  0.014  0.002  0.008  0.006
+XGB depth 3, all         0.000  0.000  0.000  0.000  0.000  0.000  0.000
+XGB depth 3, lean       -0.000  0.002  0.008  0.007 -0.005  0.001  0.002
+XGB depth 5, all        -0.003 -0.001 -0.006 -0.000 -0.010 -0.002 -0.004
+
+splits meeting recall >= 80% and alerts <= 5: {'XGB depth 5, all': 5, 'XGB depth 3, all': 5, 'XGB depth 3, lean': 4, 'LightGBM, all': 4, 'LogReg, all': 3, 'LogReg, lean': 3, 'Average XGB d3 + LogReg': 3}
